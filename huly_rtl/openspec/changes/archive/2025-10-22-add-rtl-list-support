@@ -1,0 +1,19 @@
+## Why
+The current RTL toggle implementation applies direction to content sections but does not handle unordered lists (bullets) properly in RTL mode. Bullets in unordered lists remain on the left side even when content is RTL, which breaks the visual consistency and readability for RTL languages. This change adds specific logic to ensure that even bullets of unordered lists are properly aligned in RTL mode.
+
+## What Changes
+- Modify the CSS injection to include styles for unordered lists in RTL mode, ensuring bullets appear on the right side.
+- Update the JavaScript logic to apply RTL-specific list styles when direction is set to RTL.
+- Ensure that list items (`<li>`) within content sections inherit the correct direction and bullet positioning.
+- Limit the toggle functionality to only work on `/document/*` URLs within the Huly platform.
+
+## Impact
+- Affected specs: `content-direction-toggle` (modifying existing requirement)
+- Affected code: User script main file (updates CSS injection and direction application logic)
+- No breaking changes; this enhances the existing RTL functionality without altering core behavior.
+- Minimal performance impact due to additional CSS rules only.## 1. Implementation
+- [ ] 1.1 Add URL check to limit toggle to /document/* paths only
+- [ ] 1.2 Update CSS injection to include RTL list styles (bullets on right)
+- [ ] 1.3 Modify applyDirectionToContent function to handle list elements specifically
+- [ ] 1.4 Test RTL list rendering in content sections on /document/* URLs
+- [ ] 1.5 Verify compatibility with existing functionality
